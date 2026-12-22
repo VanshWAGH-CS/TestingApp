@@ -1,61 +1,65 @@
 name: TestPilot Playwright Regression
-
+run-name: TestPilot ${{ inputs.run_id }}
 on:
   workflow_dispatch:
     inputs:
       run_id:
-        description: "TestPilot Run ID"
         required: true
         type: string
       environment:
-        description: "Target Environment"
-        required: false
-        default: "staging"
+        default: staging
         type: string
       test_tags:
-        description: "Playwright grep tags"
-        required: false
         default: ""
         type: string
       browser:
-        description: "Browser engine"
-        required: false
-        default: "chromium"
-        type: string
-
+        default: chromium
+        type: choice
+        options: [chromium, firefox, webkit, all]
 jobs:
   playwright-tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
-
+          node-version: 22
       - name: Install dependencies
-        run: npm ci || npm install
-
-      - name: Install Playwright Browsers
-        run: npx playwright install --with-deps ${{ inputs.browser || 'chromium' }}
-
-      - name: Run Playwright Tests
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - name: Install browsers
         env:
+          BROWSER: ${{ inputs.browser }}
+        run: |
+          case "$BROWSER" in
+            chromium|firefox|webkit) npx playwright install --with-deps "$BROWSER" ;;
+            all) npx playwright install --with-deps ;;
+            *) exit 1 ;;
+          esac
+      - name: Run tests
+        env:
+          BROWSER: ${{ inputs.browser }}
+          TEST_TAGS: ${{ inputs.test_tags }}
           TESTPILOT_RUN_ID: ${{ inputs.run_id }}
           TESTPILOT_ENV: ${{ inputs.environment }}
         run: |
-          GREP_ARG=""
-          if [ -n "${{ inputs.test_tags }}" ]; then
-            GREP_ARG="--grep ${{ inputs.test_tags }}"
-          fi
-          npx playwright test $GREP_ARG --project=${{ inputs.browser || 'chromium' }} --reporter=json > test-results.json || true
-
-      - name: Upload Playwright Report & Artifacts
+          args=()
+          if [ "$BROWSER" != "all" ]; then args+=("--project=$BROWSER"); fi
+          if [ -n "$TEST_TAGS" ]; then args+=("--grep" "$TEST_TAGS"); fi
+          npx playwright test "${args[@]}"
+      - name: Upload JSON results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-artifacts-${{ inputs.run_id }}
+          name: test-results-json-${{ inputs.run_id }}
+          path: playwright-report/results.json
+          if-no-files-found: warn
+      - name: Upload reports and traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ inputs.run_id }}
           path: |
-            test-results.json
             playwright-report/
             test-results/
+          if-no-files-found: warn
