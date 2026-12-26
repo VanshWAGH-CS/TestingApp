@@ -16,37 +16,49 @@ on:
         default: chromium
         type: choice
         options: [chromium, firefox, webkit, all]
+      runner:
+        description: "Use GitHub's hosted runner or a self-hosted runner on your network"
+        default: github-hosted
+        type: choice
+        options: [github-hosted, self-hosted]
 jobs:
   playwright-tests:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner == 'self-hosted' && fromJSON('["self-hosted","testpilot-target"]') || 'ubuntu-latest' }}
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+        run: node scripts/install-dependencies.cjs
       - name: Install browsers
         env:
           BROWSER: ${{ inputs.browser }}
-        run: |
-          case "$BROWSER" in
-            chromium|firefox|webkit) npx playwright install --with-deps "$BROWSER" ;;
-            all) npx playwright install --with-deps ;;
-            *) exit 1 ;;
-          esac
+          RUNNER: ${{ inputs.runner }}
+        run: node scripts/install-browsers.cjs
+      - name: Validate target and locators in CI
+        env:
+          BROWSER: ${{ inputs.browser }}
+          BASE_URL: ${{ vars.TESTPILOT_BASE_URL }}
+          TESTPILOT_RUNNER: ${{ inputs.runner }}
+        run: node scripts/preflight.cjs
+      - name: Upload preflight report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testpilot-preflight-${{ inputs.run_id }}
+          path: test-results/testpilot-preflight.json
+          if-no-files-found: warn
       - name: Run tests
         env:
+          BASE_URL: ${{ vars.TESTPILOT_BASE_URL }}
           BROWSER: ${{ inputs.browser }}
           TEST_TAGS: ${{ inputs.test_tags }}
           TESTPILOT_RUN_ID: ${{ inputs.run_id }}
           TESTPILOT_ENV: ${{ inputs.environment }}
-        run: |
-          args=()
-          if [ "$BROWSER" != "all" ]; then args+=("--project=$BROWSER"); fi
-          if [ -n "$TEST_TAGS" ]; then args+=("--grep" "$TEST_TAGS"); fi
-          npx playwright test "${args[@]}"
+        run: node scripts/run-tests.cjs
       - name: Upload JSON results
         if: always()
         uses: actions/upload-artifact@v4

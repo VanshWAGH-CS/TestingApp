@@ -1,0 +1,75 @@
+{
+  "suiteVersion": "e34c17261096c9b9678864319eecb25707af6dbe3d9b62202aae8cb356b80acf",
+  "baseUrl": "https://testautomationpractice.blogspot.com/",
+  "pages": [
+    {
+      "file": "tests/smoke-test-load-automation-testing-practice-and-verify-key-visual-landmarks.spec.ts",
+      "route": "/",
+      "expectedOrigin": "https://testautomationpractice.blogspot.com",
+      "locators": [
+        {
+          "method": "locator",
+          "value": "body"
+        }
+      ]
+    },
+    {
+      "file": "tests/functional-test-form-input-submission-on-automation-testing-practice.spec.ts",
+      "route": "/",
+      "expectedOrigin": "https://testautomationpractice.blogspot.com",
+      "locators": [
+        {
+          "method": "locator",
+          "value": "[data-testid=\"name\"], [data-test=\"name\"], [data-cy=\"name\"]",
+          "action": "fill"
+        },
+        {
+          "method": "locator",
+          "value": "[data-testid=\"email\"], [data-test=\"email\"], [data-cy=\"email\"]",
+          "action": "fill",
+          "afterInteraction": true
+        },
+        {
+          "method": "locator",
+          "value": "[data-testid=\"phone\"], [data-test=\"phone\"], [data-cy=\"phone\"]",
+          "action": "fill",
+          "afterInteraction": true
+        },
+        {
+          "method": "getByRole",
+          "value": "button",
+          "options": {
+            "name": "Submit"
+          },
+          "action": "click",
+          "afterInteraction": true
+        },
+        {
+          "method": "locator",
+          "value": "body",
+          "afterInteraction": true
+        }
+      ]
+    },
+    {
+      "file": "tests/navigation-test-click-link-to-navigate-from-automation-testing-practice.spec.ts",
+      "route": "/",
+      "expectedOrigin": "https://testautomationpractice.blogspot.com",
+      "locators": [
+        {
+          "method": "getByRole",
+          "value": "link",
+          "options": {
+            "name": "Home"
+          },
+          "action": "click"
+        },
+        {
+          "method": "locator",
+          "value": "body",
+          "afterInteraction": true
+        }
+      ]
+    }
+  ]
+}

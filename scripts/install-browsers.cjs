@@ -1,0 +1,10 @@
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+const cli = path.join(path.dirname(require.resolve("@playwright/test/package.json")), "cli.js");
+const browser = process.env.BROWSER || "chromium";
+if (!["chromium", "firefox", "webkit", "all"].includes(browser)) throw new Error("Unsupported browser: " + browser);
+const args = [cli, "install"];
+if (browser !== "all") args.push(browser);
+if (process.env.RUNNER !== "self-hosted") args.push("--with-deps");
+const result = spawnSync(process.execPath, args, { stdio: "inherit", env: process.env });
+process.exit(result.status ?? 1);
