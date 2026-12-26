@@ -7,23 +7,11 @@
 import { test as base, expect, Page, APIRequestContext } from '@playwright/test';
 
 // ─── Page Object Imports ───────────────────────────────────────────────────
-import { DefaultPage } from '../pages/sorry-index-continue-q-egrk3dbigixmpnkgii3xjcgql2k4vfr8tsgi5octqtibi5w46mn-wu0msfp6qwaic3n8-sddbuoe02kyanjswgfdyk2tm578vpe1oq.page';
 import { AutomationTestingPracticePage } from '../pages/default.page';
-import { AutomationTestingPracticeDataEntryFormPage } from '../pages/2018-09-automation-form.page';
-import { FeedsPostsDefaultPage } from '../pages/feeds-posts-default.page';
-import { AutomationTestingPracticeDownloadFilesPage } from '../pages/p-download-files_25.page';
-import { AutomationTestingPracticeHiddenElementsAjaxPage } from '../pages/p-gui-elements-ajax-hidden.page';
-import { AutomationTestingPracticePlaywrightpracticePage } from '../pages/p-playwrightpractice.page';
 
 // ─── Extended Fixture Types ────────────────────────────────────────────────
 export type TestFixtures = {
-  defaultPage: DefaultPage;
   automationTestingPracticePage: AutomationTestingPracticePage;
-  automationTestingPracticeDataEntryFormPage: AutomationTestingPracticeDataEntryFormPage;
-  feedsPostsDefaultPage: FeedsPostsDefaultPage;
-  automationTestingPracticeDownloadFilesPage: AutomationTestingPracticeDownloadFilesPage;
-  automationTestingPracticeHiddenElementsAjaxPage: AutomationTestingPracticeHiddenElementsAjaxPage;
-  automationTestingPracticePlaywrightpracticePage: AutomationTestingPracticePlaywrightpracticePage;
   authenticatedPage: Page;
   testData: Record<string, any>;
   testSessionId: string;
@@ -32,38 +20,8 @@ export type TestFixtures = {
 
 // ─── Fixture Implementations ───────────────────────────────────────────────
 export const test = base.extend<TestFixtures>({
-  defaultPage: async ({ page }, use) => {
-    const instance = new DefaultPage(page);
-    await use(instance);
-  },
-
   automationTestingPracticePage: async ({ page }, use) => {
     const instance = new AutomationTestingPracticePage(page);
-    await use(instance);
-  },
-
-  automationTestingPracticeDataEntryFormPage: async ({ page }, use) => {
-    const instance = new AutomationTestingPracticeDataEntryFormPage(page);
-    await use(instance);
-  },
-
-  feedsPostsDefaultPage: async ({ page }, use) => {
-    const instance = new FeedsPostsDefaultPage(page);
-    await use(instance);
-  },
-
-  automationTestingPracticeDownloadFilesPage: async ({ page }, use) => {
-    const instance = new AutomationTestingPracticeDownloadFilesPage(page);
-    await use(instance);
-  },
-
-  automationTestingPracticeHiddenElementsAjaxPage: async ({ page }, use) => {
-    const instance = new AutomationTestingPracticeHiddenElementsAjaxPage(page);
-    await use(instance);
-  },
-
-  automationTestingPracticePlaywrightpracticePage: async ({ page }, use) => {
-    const instance = new AutomationTestingPracticePlaywrightpracticePage(page);
     await use(instance);
   },
 
