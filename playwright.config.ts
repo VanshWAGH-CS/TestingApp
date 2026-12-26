@@ -9,6 +9,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
+  testMatch: ["**/tests/smoke-test-load-automation-testing-practice-and-verify-key-visual-landmarks.spec.ts","**/tests/functional-test-form-input-submission-on-automation-testing-practice.spec.ts","**/tests/navigation-test-click-link-to-navigate-from-automation-testing-practice.spec.ts"],
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,

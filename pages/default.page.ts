@@ -42,12 +42,12 @@ export class AutomationTestingPracticePage {
 
   constructor(page: Page) {
     this.page = page;
-    this.home = page.getByRole("a" as any, { name: "Home" });
-    this.udemyCourses = page.getByRole("a" as any, { name: "Udemy Courses" });
-    this.onlineTrainings = page.getByRole("a" as any, { name: "Online Trainings" });
-    this.blog = page.getByRole("a" as any, { name: "Blog" });
-    this.playwrightpractice = page.getByRole("a" as any, { name: "PlaywrightPractice" });
-    this.dataEntryForm = page.getByRole("a" as any, { name: "Data Entry Form" });
+    this.home = page.getByRole("link" as any, { name: "Home" });
+    this.udemyCourses = page.getByRole("link" as any, { name: "Udemy Courses" });
+    this.onlineTrainings = page.getByRole("link" as any, { name: "Online Trainings" });
+    this.blog = page.getByRole("link" as any, { name: "Blog" });
+    this.playwrightpractice = page.getByRole("link" as any, { name: "PlaywrightPractice" });
+    this.dataEntryForm = page.getByRole("link" as any, { name: "Data Entry Form" });
     this.nameInput = page.locator("[data-test=\"name\"]");
     this.emailInput = page.locator("[data-test=\"email\"]");
     this.phoneInput = page.locator("[data-test=\"phone\"]");
@@ -70,8 +70,8 @@ export class AutomationTestingPracticePage {
     this.startDateInput = page.locator("[data-test=\"start-date\"]");
     this.endDateInput = page.locator("[data-test=\"end-date\"]");
     this.submitButton = page.getByRole("button" as any, { name: "Submit" });
-    this.home_1 = page.getByRole("a" as any, { name: "Home" });
-    this.postsAtom = page.getByRole("a" as any, { name: "Posts (Atom)" });
+    this.home_1 = page.getByRole("link" as any, { name: "Home" });
+    this.postsAtom = page.getByRole("link" as any, { name: "Posts (Atom)" });
   }
 
   /**

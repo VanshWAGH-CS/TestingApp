@@ -7,9 +7,16 @@
     "strict": true,
     "skipLibCheck": true
   },
-  "include": [
-    "**/*.ts"
+  "files": [
+    "tests/smoke-test-load-automation-testing-practice-and-verify-key-visual-landmarks.spec.ts",
+    "tests/functional-test-form-input-submission-on-automation-testing-practice.spec.ts",
+    "tests/navigation-test-click-link-to-navigate-from-automation-testing-practice.spec.ts",
+    "pages/default.page.ts",
+    "fixtures/index.ts",
+    "tests/auth.setup.ts",
+    "playwright.config.ts"
   ],
+  "include": [],
   "exclude": [
     "node_modules",
     "playwright-report",

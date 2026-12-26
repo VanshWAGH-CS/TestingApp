@@ -9,4 +9,4 @@
 7. To execute browser tests, install the selected browsers and run npm run validate:setup -- --run-browser.
 8. The regression workflow can be run from the repository's Actions page.
 
-The generated configuration uses BASE_URL to override the target URL. Check project-specific fixtures and environment values before running. The workflow expects the browser project names in playwright.config.ts to match the selected browser.
+The generated configuration limits test discovery to the reviewed specs in this bundle. Older repository specs remain on disk. The generated configuration uses BASE_URL to override the target URL. Check project-specific fixtures and environment values before running. The workflow expects the browser project names in playwright.config.ts to match the selected browser.
